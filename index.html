@@ -110,6 +110,7 @@ html[lang=es] .lang [data-b=es],html[lang=en] .lang [data-b=en]{color:var(--or);
 }
 @media (min-width:761px){.toast{left:calc(50% + 32px)}}
 @media (prefers-reduced-motion:reduce){.matrix{animation:none}.fill{transition:none}.row.shake .opt{animation:none}}
+.meter i{font-style:normal}
 </style>
 </head>
 <body>
@@ -157,9 +158,9 @@ html[lang=es] .lang [data-b=es],html[lang=en] .lang [data-b=en]{color:var(--or);
 </div>
 <div class="r"><div class="panel">
  <h3 data-l="es">Progreso del decomp</h3><h3 data-l="en">Decomp progress</h3>
- <p class="date">2026-11-15</p>
- <div class="meter"><div class="t"><span data-l="es">Funciones en C con byte-match · 1.494 / ~3.900</span><span data-l="en">Functions in C with byte-match · 1,494 / ~3,900</span><b>38%</b></div><div class="bar"><div class="fill" style="--v:.38"></div></div></div>
- <div class="meter"><div class="t"><span data-l="es">Con byte-match solo como ensamblador (aún sin pasar a C) · 859</span><span data-l="en">Byte-matching only as assembly (not yet converted to C) · 859</span><b>22%</b></div><div class="bar"><div class="fill" style="--v:.22"></div></div></div>
+ <p class="date" data-s="date">2026-11-15</p>
+ <div class="meter"><div class="t"><span data-l="es">Funciones en C con byte-match · <i data-s="c-es">1.494 / ~3.900</i></span><span data-l="en">Functions in C with byte-match · <i data-s="c-en">1,494 / ~3,900</i></span><b data-s="c-pct">38%</b></div><div class="bar"><div class="fill" data-s="c-bar" style="--v:.38"></div></div></div>
+ <div class="meter"><div class="t"><span data-l="es">Con byte-match solo como ensamblador (aún sin pasar a C) · <i data-s="a-es">859</i></span><span data-l="en">Byte-matching only as assembly (not yet converted to C) · <i data-s="a-en">859</i></span><b data-s="a-pct">22%</b></div><div class="bar"><div class="fill" data-s="a-bar" style="--v:.22"></div></div></div>
  <div class="meter"><div class="t"><span data-l="es">Compilador original identificado</span><span data-l="en">Original compiler identified</span><b>✓</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
  <div class="meter"><div class="t"><span data-l="es">Bloque de RenderWare separado</span><span data-l="en">RenderWare block split off</span><b>✓</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
  <div data-l="es"><ul>
@@ -248,6 +249,20 @@ document.addEventListener('keydown',function(e){
 var h=(location.hash||'').slice(1);
 sel(1);if(h==='decomp')go(1);else if(h==='recomp')go(2);
 })();
+</script>
+<script>
+/* Cifras del decomp: se leen de docs/stats.json del repo (lo regenera una Action en cada push); si falla, quedan las del HTML. */
+(function(){try{fetch('https://raw.githubusercontent.com/Xive080/project-blade-decomp/main/docs/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(s){
+ if(!s||!s.total_funcs)return;var T=s.total_funcs,c=s.c_real,a=s.asm_literal;
+ function f(n,l){return n.toLocaleString(l)}
+ function set(k,v){document.querySelectorAll('[data-s="'+k+'"]').forEach(function(e){e.textContent=v})}
+ set('c-es',f(c,'es')+' / ~'+f(Math.round(T/100)*100,'es'));set('c-en',f(c,'en')+' / ~'+f(Math.round(T/100)*100,'en'));
+ set('a-es',f(a,'es'));set('a-en',f(a,'en'));
+ set('c-pct',Math.round(100*c/T)+'%');set('a-pct',Math.round(100*a/T)+'%');
+ document.querySelectorAll('[data-s="c-bar"]').forEach(function(e){e.style.setProperty('--v',(c/T).toFixed(3))});
+ document.querySelectorAll('[data-s="a-bar"]').forEach(function(e){e.style.setProperty('--v',(a/T).toFixed(3))});
+ if(s.updated)set('date',s.updated);
+}).catch(function(){})}catch(e){}})();
 </script>
 </body>
 </html>
