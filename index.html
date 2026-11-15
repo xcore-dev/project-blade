@@ -157,8 +157,9 @@ html[lang=es] .lang [data-b=es],html[lang=en] .lang [data-b=en]{color:var(--or);
 </div>
 <div class="r"><div class="panel">
  <h3 data-l="es">Progreso del decomp</h3><h3 data-l="en">Decomp progress</h3>
- <p class="date">2026-11-10</p>
- <div class="meter"><div class="t"><span data-l="es">Funciones byte-match · 644 / ~3 100</span><span data-l="en">Byte-matching functions · 644 / ~3,100</span><b>21%</b></div><div class="bar"><div class="fill" style="--v:.21"></div></div></div>
+ <p class="date">2026-11-15</p>
+ <div class="meter"><div class="t"><span data-l="es">Funciones en C con byte-match · 1.494 / ~3.900</span><span data-l="en">Functions in C with byte-match · 1,494 / ~3,900</span><b>38%</b></div><div class="bar"><div class="fill" style="--v:.38"></div></div></div>
+ <div class="meter"><div class="t"><span data-l="es">Con byte-match solo como ensamblador (aún sin pasar a C) · 859</span><span data-l="en">Byte-matching only as assembly (not yet converted to C) · 859</span><b>22%</b></div><div class="bar"><div class="fill" style="--v:.22"></div></div></div>
  <div class="meter"><div class="t"><span data-l="es">Compilador original identificado</span><span data-l="en">Original compiler identified</span><b>✓</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
  <div class="meter"><div class="t"><span data-l="es">Bloque de RenderWare separado</span><span data-l="en">RenderWare block split off</span><b>✓</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
  <div data-l="es"><ul>
@@ -166,12 +167,16 @@ html[lang=es] .lang [data-b=es],html[lang=en] .lang [data-b=en]{color:var(--or);
   <li>Compilador: CodeWarrior MIPS 2.4.1.01 con <code>-O4,p</code>, confirmado compilando y comparando.</li>
   <li>Matching automático: proponer C, compilar, comparar y reintentar; permuter y búsqueda de flags para las difíciles.</li>
   <li>RenderWare se trata como caja negra y se sustituye por librw; el total incluye SDK y motor, que no se decompilan.</li>
+  <li>Solo cuenta como decompilado el C real; un bloque de ensamblador que coincide byte a byte no lo es y se va convirtiendo a C.</li>
+  <li>Port nativo en marcha: capa de plataforma, memoria, ficheros, audio y tarjeta de memoria, y un binario que ya arranca desde <code>main</code> hasta la configuración de pantalla.</li>
  </ul></div>
  <div data-l="en"><ul>
   <li>Rebuild the game's code in C, comparing byte for byte against the original executable.</li>
   <li>Compiler: CodeWarrior MIPS 2.4.1.01 with <code>-O4,p</code>, confirmed by compiling and comparing.</li>
   <li>Automatic matching: propose C, compile, compare and retry; permuter and flag search for the hard ones.</li>
   <li>RenderWare is treated as a black box and replaced by librw; the total includes SDK and engine code, which is not decompiled.</li>
+  <li>Only real C counts as decompiled; an assembly block that matches byte for byte is not, and is being converted to C.</li>
+  <li>Native port under way: platform layer, memory, files, audio and memory card, and a binary that already starts from <code>main</code> up to the screen setup.</li>
  </ul></div>
 </div></div>
 </section>
