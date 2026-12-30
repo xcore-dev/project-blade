@@ -137,8 +137,8 @@ html[lang=es] .lang [data-b=es],html[lang=en] .lang [data-b=en]{color:var(--or);
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
-<span data-l="es"><b>Sin build</b> · El port todavía no llega a la imagen. No hay nada que descargar, y cuando lo haya necesitarás tu propio disco.</span>
-<span data-l="en"><b>No build</b> · The port does not reach the picture yet. There is nothing to download, and when there is you will need your own disc.</span>
+<span data-l="es"><b>Build interna</b> &middot; El nivel 1 ya es jugable; seguimos optimizando antes de ofrecer una descarga. Necesitar&aacute;s tu propio disco.</span>
+ <span data-l="en"><b>Internal build</b> &middot; Level 1 is playable; optimization continues before a download is offered. You will need your own disc.</span>
 </div>
 
 <footer class="foot">
@@ -194,26 +194,29 @@ html[lang=es] .lang [data-b=es],html[lang=en] .lang [data-b=en]{color:var(--or);
 </div>
 <div class="r"><div class="panel">
  <h3 data-l="es">Progreso de la recomp</h3><h3 data-l="en">Recomp progress</h3>
- <p class="date">2026-11-12</p>
- <div class="meter"><div class="t"><span data-l="es">Traducción a C++ · ~3 980 funciones, 0 errores</span><span data-l="en">C++ translation · ~3,980 functions, 0 errors</span><b>100%</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
- <div class="meter"><div class="t"><span data-l="es">Arranque · 5 de 6 etapas</span><span data-l="en">Boot · 5 of 6 stages</span><b>83%</b></div><div class="bar"><div class="fill" style="--v:.83"></div></div></div>
- <div class="meter"><div class="t"><span data-l="es">Velocidad en el nivel 1 · ~15 de 50 V/s (PAL)</span><span data-l="en">Level 1 speed · ~15 of 50 V/s (PAL)</span><b>30%</b></div><div class="bar"><div class="fill" style="--v:.3"></div></div></div>
- <div data-l="es"><ul>
-  <li>Etapas: 1 arranque y módulos IOP ✓ · 2 RenderWare ✓ · 3 lectura del disco ✓ · 4 vídeo de arranque ✓ · 5 menús y memory card ✓ · 6 jugable.</li>
-  <li>Traduce el código MIPS R5900 a C++ con PS2Recomp; límites de función sacados de Ghidra.</li>
-  <li>Arranca en macOS, carga los 7 módulos IOP del disco y lee con el lector propio del juego.</li>
-  <li>El vídeo de arranque se decodifica entero: el DMA del juego hacia el IPU alimenta el decodificador, y el juego pasa al siguiente vídeo.</li><li>Recorre título, menús y selección de partida, guarda en la memory card y carga el nivel 1 del modo historia.</li><li>Ahora: el nivel 1 se juega y el personaje se dibuja (había un error en instrucciones MMI del traductor). Suena la música y los efectos con un mezclador SPU2 propio. Medido en limpio, la partida va a unos 11 V/s con el VU1 interpretado y a unos 15 con el compilado actual; el PAL está fijo a 50 Hz.</li><li>Arreglado hoy: el jugador, la tabla y su sombra se dibujan (una comparación de la FPU con un valor desbordado se leía como NaN y descartaba al jugador; el montículo del juego estaba recortado y la textura de la sombra no se creaba, lo que además causaba el panel blanco del menú). Falta contrastarlo con PCSX2.</li><li>Falla aún: va lento y el siguiente trabajo es el rendimiento. El cuello es el VU1 interpretado (~92 % del hilo principal) y el GS por CPU no pasa de ~30 V/s. Meta: 60 fps como mínimo y 120 como objetivo, con un recompilador de microprogramas del VU1 y el GS en GPU; plan en el repo (docs/PERFORMANCE_PLAN.md). No se ha completado ningún nivel; el volumen de un núcleo del audio no está verificado.</li><li>Cada cambio se comprueba con un modo determinista (mismos hashes de memoria y de imagen) y con una comparación contra PCSX2.</li>
-  <li>El código generado se produce en local desde tu disco y no se distribuye.</li>
- </ul></div>
- <div data-l="en"><ul>
-  <li>Stages: 1 boot and IOP modules ✓ · 2 RenderWare ✓ · 3 disc reads ✓ · 4 intro video ✓ · 5 menus and memory card ✓ · 6 playable.</li>
-  <li>Translates the MIPS R5900 code to C++ with PS2Recomp; function boundaries come from Ghidra.</li>
-  <li>Boots on macOS, loads the disc's 7 IOP modules and reads through the game's own loader.</li>
-  <li>The intro video decodes in full: the game's DMA to the IPU now feeds the decoder, and the game moves on to the next video.</li><li>Goes through title, menus and game select, saves to the memory card and loads story mode level 1.</li><li>Now: level 1 is playable and the character is drawn (the translator had wrong MMI instructions). Music and effects play through our own SPU2 mixer. Measured on a quiet machine, gameplay runs at about 11 V/s with the interpreted VU1 and about 15 with the current compiled one; PAL is fixed at 50 Hz.</li><li>Fixed today: the player, the board and its shadow are drawn (an FPU compare on an overflowed value read as NaN and dropped the player; the game's heap was cut short so the shadow texture was never created, which also caused the menu's white panel). Not yet compared against PCSX2.</li><li>Still wrong: it is slow and performance is the next job. The bottleneck is the interpreted VU1 (~92% of the main thread) and the CPU-based GS tops out near 30 V/s. Goal: 60 fps minimum and 120 as the target, with a VU1 microprogram recompiler and the GS on the GPU; plan in the repo (docs/PERFORMANCE_PLAN.md). No level has been completed; one audio core's volume is not verified.</li><li>Every change is checked with a deterministic mode (same memory and image hashes) and against PCSX2.</li>
-  <li>Generated code is produced locally from your disc and never distributed.</li>
- </ul></div>
-</div></div>
-</section>
+  <p class="date">2026-12-30</p>
+  <div class="meter"><div class="t"><span data-l="es">Traducci&oacute;n a C++ &middot; ~3 980 funciones, 0 errores</span><span data-l="en">C++ translation &middot; ~3,980 functions, 0 errors</span><b>100%</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
+  <div class="meter"><div class="t"><span data-l="es">Arranque &middot; 6 de 6 etapas</span><span data-l="en">Boot &middot; 6 of 6 stages</span><b>100%</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
+  <div class="meter"><div class="t"><span data-l="es">Nivel 1 &middot; 42,97 de 50 V/s (PAL)</span><span data-l="en">Level 1 &middot; 42.97 of 50 V/s (PAL)</span><b>86%</b></div><div class="bar"><div class="fill" style="--v:.8594"></div></div></div>
+  <div class="meter"><div class="t"><span data-l="es">Objetivo 60 FPS &middot; 42,84 im&aacute;genes distintas/s</span><span data-l="en">60 FPS target &middot; 42.84 distinct frames/s</span><b>71%</b></div><div class="bar"><div class="fill" style="--v:.714"></div></div></div>
+  <div data-l="es"><ul>
+   <li>Etapas: arranque y m&oacute;dulos IOP &#10003; &middot; RenderWare &#10003; &middot; lectura del disco &#10003; &middot; v&iacute;deo inicial &#10003; &middot; men&uacute;s y tarjeta de memoria &#10003; &middot; nivel 1 jugable &#10003;.</li>
+   <li>Traduce el c&oacute;digo MIPS R5900 a C++ con PS2Recomp. Ya existe una compilaci&oacute;n interna para Windows x64, adem&aacute;s del trabajo previo en macOS.</li>
+   <li>La prueba del nivel 1 alcanza 42,84 im&aacute;genes distintas/s de media (pico 54,66) y 42,97 VSync/s, con VU1 nativo y GS Vulkan. La mejora frente a 39,97 im&aacute;genes/s se verific&oacute; con 31 hashes deterministas de RAM e imagen id&eacute;nticos y tres capturas iguales.</li>
+   <li>El audio ha reducido los cortes registrados de 119 a 81 en el mismo recorrido. Persisten algunos parpadeos y el rendimiento no es todav&iacute;a estable a 60 FPS. Prioridad: optimizar el VU1; despu&eacute;s, corregir los fallos gr&aacute;ficos restantes.</li>
+   <li>100% de traducci&oacute;n y arranque no significa juego completado. Falta validar todos los niveles y alcanzar 60 FPS reales sin acelerar la simulaci&oacute;n PAL, con 120 FPS como objetivo posterior.</li>
+   <li>El c&oacute;digo generado se produce en local desde tu disco y no se distribuye. A&uacute;n no hay descarga p&uacute;blica del port.</li>
+  </ul></div>
+  <div data-l="en"><ul>
+   <li>Stages: boot and IOP modules &#10003; &middot; RenderWare &#10003; &middot; disc reads &#10003; &middot; intro video &#10003; &middot; menus and memory card &#10003; &middot; playable level 1 &#10003;.</li>
+   <li>Translates MIPS R5900 code to C++ with PS2Recomp. An internal Windows x64 build now exists, alongside the earlier macOS work.</li>
+   <li>The level 1 test averages 42.84 distinct frames/s (peak 54.66) and 42.97 VSync/s with native VU1 and Vulkan GS. The improvement from 39.97 frames/s was verified with 31 identical deterministic RAM and frame hashes and three identical screenshots.</li>
+   <li>Logged audio underruns fell from 119 to 81 on the same route. Some flickering remains, and performance is not yet a stable 60 FPS. Priority: optimize VU1, then resolve remaining visual issues.</li>
+   <li>100% translation and boot do not mean the game is complete. All levels still need validation; the target is real 60 FPS without speeding up PAL simulation, then 120 FPS as a later goal.</li>
+   <li>Generated code is produced locally from your own disc and is not distributed. There is no public port download yet.</li>
+  </ul></div>
+ </div></div>
+ </section>
 
 <script>
 function setLang(l){document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}}
