@@ -194,24 +194,24 @@ html[lang=es] .lang [data-b=es],html[lang=en] .lang [data-b=en]{color:var(--or);
 </div>
 <div class="r"><div class="panel">
  <h3 data-l="es">Progreso de la recomp</h3><h3 data-l="en">Recomp progress</h3>
-  <p class="date">2026-12-30</p>
+  <p class="date">2026-12-31</p>
   <div class="meter"><div class="t"><span data-l="es">Traducci&oacute;n a C++ &middot; ~3 980 funciones, 0 errores</span><span data-l="en">C++ translation &middot; ~3,980 functions, 0 errors</span><b>100%</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
   <div class="meter"><div class="t"><span data-l="es">Arranque &middot; 6 de 6 etapas</span><span data-l="en">Boot &middot; 6 of 6 stages</span><b>100%</b></div><div class="bar"><div class="fill" style="--v:1"></div></div></div>
-  <div class="meter"><div class="t"><span data-l="es">Nivel 1 &middot; 42,97 de 50 V/s (PAL)</span><span data-l="en">Level 1 &middot; 42.97 of 50 V/s (PAL)</span><b>86%</b></div><div class="bar"><div class="fill" style="--v:.8594"></div></div></div>
-  <div class="meter"><div class="t"><span data-l="es">Objetivo 60 FPS &middot; 42,84 im&aacute;genes distintas/s</span><span data-l="en">60 FPS target &middot; 42.84 distinct frames/s</span><b>71%</b></div><div class="bar"><div class="fill" style="--v:.714"></div></div></div>
+  <div class="meter"><div class="t"><span data-l="es">Nivel 1 &middot; 49,66 de 50 im&aacute;genes distintas/s (PAL)</span><span data-l="en">Level 1 &middot; 49.66 of 50 distinct frames/s (PAL)</span><b>99%</b></div><div class="bar"><div class="fill" style="--v:.99318"></div></div></div>
+  <div class="meter"><div class="t"><span data-l="es">Objetivo 60 FPS &middot; 54,27 FPS (mejor prueba experimental)</span><span data-l="en">60 FPS target &middot; 54.27 FPS (best experimental run)</span><b>90%</b></div><div class="bar"><div class="fill" style="--v:.9045"></div></div></div>
   <div data-l="es"><ul>
    <li>Etapas: arranque y m&oacute;dulos IOP &#10003; &middot; RenderWare &#10003; &middot; lectura del disco &#10003; &middot; v&iacute;deo inicial &#10003; &middot; men&uacute;s y tarjeta de memoria &#10003; &middot; nivel 1 jugable &#10003;.</li>
    <li>Traduce el c&oacute;digo MIPS R5900 a C++ con PS2Recomp. Ya existe una compilaci&oacute;n interna para Windows x64, adem&aacute;s del trabajo previo en macOS.</li>
-   <li>La prueba del nivel 1 alcanza 42,84 im&aacute;genes distintas/s de media (pico 54,66) y 42,97 VSync/s, con VU1 nativo y GS Vulkan. La mejora frente a 39,97 im&aacute;genes/s se verific&oacute; con 31 hashes deterministas de RAM e imagen id&eacute;nticos y tres capturas iguales.</li>
-   <li>El audio ha reducido los cortes registrados de 119 a 81 en el mismo recorrido. Persisten algunos parpadeos y el rendimiento no es todav&iacute;a estable a 60 FPS. Prioridad: optimizar el VU1; despu&eacute;s, corregir los fallos gr&aacute;ficos restantes.</li>
+   <li>La prueba PAL del nivel 1 alcanza 49,66 im&aacute;genes distintas/s de media (50,64 VSync/s), con VU1 nativo y GS Vulkan. La prueba experimental de 60 Hz alcanz&oacute; 54,27 FPS de media y 52,84 FPS en la repetici&oacute;n; no es una tasa estable ni el rendimiento de la versi&oacute;n publicada.</li>
+   <li>Las optimizaciones de VIF y VU1 han superado comparaciones deterministas. Una ruta GPU experimental mejora la transici&oacute;n de 19,81 a 24,60 im&aacute;genes/s, pero a&uacute;n no supera la referencia del nivel completo. Persisten ca&iacute;das de FPS y algunos parpadeos; los 60 FPS sostenidos son la prioridad.</li>
    <li>100% de traducci&oacute;n y arranque no significa juego completado. Falta validar todos los niveles y alcanzar 60 FPS reales sin acelerar la simulaci&oacute;n PAL, con 120 FPS como objetivo posterior.</li>
    <li>El c&oacute;digo generado se produce en local desde tu disco y no se distribuye. A&uacute;n no hay descarga p&uacute;blica del port.</li>
   </ul></div>
   <div data-l="en"><ul>
    <li>Stages: boot and IOP modules &#10003; &middot; RenderWare &#10003; &middot; disc reads &#10003; &middot; intro video &#10003; &middot; menus and memory card &#10003; &middot; playable level 1 &#10003;.</li>
    <li>Translates MIPS R5900 code to C++ with PS2Recomp. An internal Windows x64 build now exists, alongside the earlier macOS work.</li>
-   <li>The level 1 test averages 42.84 distinct frames/s (peak 54.66) and 42.97 VSync/s with native VU1 and Vulkan GS. The improvement from 39.97 frames/s was verified with 31 identical deterministic RAM and frame hashes and three identical screenshots.</li>
-   <li>Logged audio underruns fell from 119 to 81 on the same route. Some flickering remains, and performance is not yet a stable 60 FPS. Priority: optimize VU1, then resolve remaining visual issues.</li>
+   <li>The PAL level 1 test averages 49.66 distinct frames/s (50.64 VSync/s), with native VU1 and Vulkan GS. The experimental 60 Hz run averaged 54.27 FPS and 52.84 FPS on repeat; this is neither a stable frame rate nor the performance of a released build.</li>
+   <li>VIF and VU1 optimizations passed deterministic comparisons. An experimental GPU path improves the transition from 19.81 to 24.60 frames/s, but has not beaten the full-level reference. Frame drops and some flickering remain; sustained 60 FPS is the priority.</li>
    <li>100% translation and boot do not mean the game is complete. All levels still need validation; the target is real 60 FPS without speeding up PAL simulation, then 120 FPS as a later goal.</li>
    <li>Generated code is produced locally from your own disc and is not distributed. There is no public port download yet.</li>
   </ul></div>
